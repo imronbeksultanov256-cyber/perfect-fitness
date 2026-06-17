@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfect Fitness — Фитнес-клуб в Бишкеке</title>
+<meta name="description" content="Perfect Fitness — современный фитнес-клуб в Бишкеке. Тренажёрный зал, кроссфит, карате, тхэквондо, групповые занятия. Шевченко 1, Бишкек. Тел: +996 551 551 897">
+<meta property="og:title" content="Perfect Fitness — Фитнес-клуб в Бишкеке">
+<meta property="og:description" content="Современный фитнес-клуб с профессиональным оборудованием, групповыми программами и боевыми искусствами.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --orange: #FF6B00;
+    --gold: #C9922A;
+    --gold-light: #E8B84B;
+    --text: #F0F0F0;
+    --muted: #888;
+    --border: rgba(201,146,42,0.2);
+    --glow: 0 0 40px rgba(255,107,0,0.3);
+    --glow-gold: 0 0 60px rgba(201,146,42,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  .bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--text);
+  }
+  .nav-logo img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.06em; }
+  .nav-logo-text span { color: var(--orange); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    color: #fff; border: none; padding: 10px 24px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.08em;
+    cursor: pointer; border-radius: 3px; transition: box-shadow 0.3s, transform 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { box-shadow: var(--glow); transform: translateY(-1px); }
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .burger span { width: 24px; height: 2px; background: var(--text); transition: 0.3s; }
+  @media(max-width:768px) {
+    .nav-links, .nav-cta { display: none; }
+    .burger { display: flex; }
+    nav { padding: 0 20px; }
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    padding: 100px 5vw 60px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,146,42,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 80% 30%, rgba(255,107,0,0.06) 0%, transparent 50%),
+      linear-gradient(180deg, rgba(8,8,8,0) 0%, rgba(8,8,8,0.6) 100%),
+      url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;
+    filter: brightness(0.35) saturate(0.7);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(8,8,8,0.95) 40%, rgba(8,8,8,0.3) 100%);
+  }
+  /* Logo watermark */
+  .hero-logo-bg {
+    position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
+    width: min(520px, 55vw); opacity: 0.07;
+    pointer-events: none; z-index: 1;
+    animation: rotateSlow 40s linear infinite;
+  }
+  @keyframes rotateSlow { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+  @media(prefers-reduced-motion:reduce){ .hero-logo-bg { animation: none; } }
+
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold-light); font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 32px; height: 2px;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
+  h1 .accent { 
+    background: linear-gradient(135deg, var(--orange) 0%, var(--gold-light) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    display: block;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(240,240,240,0.7);
+    max-width: 480px;
+    margin-bottom: 44px;
+    line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    color: #fff; border: none;
+    padding: 16px 36px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.15rem; letter-spacing: 0.1em;
+    cursor: pointer; border-radius: 3px;
+    transition: box-shadow 0.3s, transform 0.2s;
+    text-decoration: none; display: inline-block;
+    box-shadow: 0 4px 24px rgba(255,107,0,0.3);
+  }
+  .btn-primary:hover { box-shadow: 0 8px 40px rgba(255,107,0,0.5); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text); border: 1px solid var(--border);
+    padding: 16px 36px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.15rem; letter-spacing: 0.1em;
+    cursor: pointer; border-radius: 3px;
+    transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); box-shadow: 0 0 20px rgba(201,146,42,0.15); }
+  .hero-stats {
+    margin-top: 60px;
+    display: flex; gap: 48px; flex-wrap: wrap;
+  }
+  .hero-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, var(--orange), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1;
+  }
+  .hero-stat .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 4px; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 5vw; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--orange); font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    margin-bottom: 16px;
+  }
+  h2 .g { background: linear-gradient(135deg, var(--orange), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .section-sub { color: var(--muted); max-width: 480px; font-size: 1rem; margin-bottom: 60px; }
+  .divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--orange), var(--gold)); margin: 20px 0 50px; border-radius: 2px; }
+
+  /* ─── WHY US ─── */
+  #why { background: var(--surface); position: relative; overflow: hidden; }
+  #why::before {
+    content: ''; position: absolute;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,0,0.06) 0%, transparent 70%);
+    top: -200px; right: -200px; pointer-events: none;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+  .why-card {
+    background: var(--black);
+    padding: 40px 32px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+    cursor: default;
+  }
+  .why-card::before {
+    content: ''; position: absolute;
+    inset: 0; opacity: 0;
+    background: linear-gradient(135deg, rgba(255,107,0,0.06), rgba(201,146,42,0.04));
+    transition: opacity 0.3s;
+  }
+  .why-card:hover { transform: translateY(-4px); }
+  .why-card:hover::before { opacity: 1; }
+  .why-icon {
+    font-size: 2.2rem; margin-bottom: 20px;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(255,107,0,0.4));
+  }
+  .why-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+  .why-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+  .why-card .bar {
+    position: absolute; bottom: 0; left: 0;
+    height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+    transition: width 0.4s;
+  }
+  .why-card:hover .bar { width: 100%; }
+
+  /* ─── DIRECTIONS ─── */
+  #directions { background: var(--black); }
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .dir-card {
+    position: relative; overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .dir-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .dir-card-img {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform 0.5s;
+    filter: brightness(0.4) saturate(0.6);
+  }
+  .dir-card:hover .dir-card-img { transform: scale(1.06); filter: brightness(0.35) saturate(0.5); }
+  .dir-card-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.2) 60%, transparent 100%);
+  }
+  .dir-card-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 24px 24px;
+    z-index: 2;
+  }
+  .dir-icon { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+  .dir-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .dir-card p { font-size: 0.82rem; color: rgba(240,240,240,0.6); line-height: 1.5; }
+  .dir-card-tag {
+    position: absolute; top: 16px; right: 16px; z-index: 3;
+    background: rgba(255,107,0,0.15); border: 1px solid rgba(255,107,0,0.4);
+    color: var(--orange); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 2px;
+  }
+
+  /* ─── PRICES ─── */
+  #prices { background: var(--surface); position: relative; overflow: hidden; }
+  #prices::after {
+    content: ''; position: absolute;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,146,42,0.05) 0%, transparent 70%);
+    bottom: -100px; left: -100px; pointer-events: none;
+  }
+  .prices-tabs {
+    display: flex; gap: 4px; margin-bottom: 40px;
+    background: var(--black); padding: 4px; border-radius: 4px;
+    width: fit-content; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 24px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.08em;
+    background: transparent; border: none; color: var(--muted);
+    cursor: pointer; border-radius: 3px; transition: all 0.25s;
+  }
+  .tab-btn.active { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #fff; }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+  .price-panel { display: none; }
+  .price-panel.active { display: block; }
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .price-card {
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px 24px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .price-card.featured { border-color: var(--gold); }
+  .price-card.featured::before {
+    content: 'ПОПУЛЯРНОЕ';
+    position: absolute; top: 14px; right: -28px;
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    color: #fff; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em;
+    padding: 4px 36px; transform: rotate(45deg);
+  }
+  .price-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+  .price-duration {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--gold-light);
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .price-sessions { font-size: 0.78rem; color: var(--muted); margin-bottom: 20px; }
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; letter-spacing: 0.02em;
+    background: linear-gradient(135deg, var(--text), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1; margin-bottom: 4px;
+  }
+  .price-currency { font-size: 0.8rem; color: var(--muted); }
+  .price-card a.btn-primary { display: block; text-align: center; margin-top: 24px; font-size: 0.9rem; padding: 12px 20px; }
+
+  .singles-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px; margin-top: 32px;
+  }
+  .single-card {
+    background: var(--black); border: 1px solid var(--border);
+    border-radius: 4px; padding: 24px 20px;
+    transition: border-color 0.3s;
+  }
+  .single-card:hover { border-color: var(--orange); }
+  .single-card .title { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .single-card .price { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold-light); }
+  .single-card .price span { font-size: 1rem; }
+
+  .student-card {
+    margin-top: 40px;
+    background: linear-gradient(135deg, rgba(255,107,0,0.05), rgba(201,146,42,0.05));
+    border: 1px solid rgba(201,146,42,0.3);
+    border-radius: 4px; padding: 32px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+  .student-badge {
+    font-family: 'Bebas Neue', sans-serif; font-size: 3rem; line-height: 1;
+    background: linear-gradient(135deg, var(--orange), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    white-space: nowrap;
+  }
+  .student-text h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+  .student-text p { font-size: 0.88rem; color: var(--muted); }
+
+  /* ─── GALLERY ─── */
+  #gallery { background: var(--black); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 240px);
+    gap: 8px;
+  }
+  .g-item {
+    overflow: hidden; border-radius: 3px; cursor: pointer;
+    position: relative;
+  }
+  .g-item:nth-child(1) { grid-column: span 3; }
+  .g-item:nth-child(2) { grid-column: span 2; }
+  .g-item:nth-child(3) { grid-column: span 1; }
+  .g-item:nth-child(4) { grid-column: span 1; }
+  .g-item:nth-child(5) { grid-column: span 2; }
+  .g-item:nth-child(6) { grid-column: span 3; }
+  .g-img {
+    width: 100%; height: 100%;
+    object-fit: cover; transition: transform 0.5s, filter 0.3s;
+    filter: brightness(0.7) saturate(0.7);
+  }
+  .g-item:hover .g-img { transform: scale(1.07); filter: brightness(0.5) saturate(0.5); }
+  .g-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+    background: rgba(255,107,0,0.15);
+  }
+  .g-overlay svg { width: 40px; height: 40px; color: #fff; }
+  .g-item:hover .g-overlay { opacity: 1; }
+  @media(max-width: 768px) {
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: unset; }
+    .g-item { grid-column: span 1 !important; height: 160px; }
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.95); align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 4px; }
+  .lightbox-close {
+    position: absolute; top: 20px; right: 24px;
+    background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer;
+  }
+
+  /* ─── REVIEWS ─── */
+  #reviews { background: var(--surface); }
+  .rating-big {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 48px;
+  }
+  .rating-num { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: var(--gold-light); line-height: 1; }
+  .rating-stars { font-size: 1.8rem; line-height: 1.3; }
+  .rating-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+  .reviews-carousel { position: relative; overflow: hidden; }
+  .reviews-track {
+    display: flex; gap: 20px;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .review-card {
+    flex: 0 0 360px;
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    position: relative;
+  }
+  .review-card::before {
+    content: '"';
+    position: absolute; top: 16px; right: 24px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 5rem;
+    color: rgba(255,107,0,0.12); line-height: 1;
+  }
+  .review-stars { color: var(--gold-light); font-size: 0.95rem; margin-bottom: 16px; }
+  .review-text { font-size: 0.92rem; color: rgba(240,240,240,0.8); line-height: 1.7; margin-bottom: 24px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.1rem;
+  }
+  .review-name { font-weight: 600; font-size: 0.9rem; }
+  .review-meta { font-size: 0.78rem; color: var(--muted); }
+  .carousel-controls {
+    display: flex; gap: 12px; margin-top: 32px;
+  }
+  .carousel-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--black); border: 1px solid var(--border);
+    color: var(--text); font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .carousel-btn:hover { border-color: var(--orange); background: rgba(255,107,0,0.08); }
+
+  /* ─── SCHEDULE ─── */
+  #schedule { background: var(--black); }
+  .schedule-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .schedule-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 28px 24px;
+    transition: border-color 0.3s;
+  }
+  .schedule-card:hover { border-color: var(--gold); }
+  .schedule-days { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--gold-light); letter-spacing: 0.06em; margin-bottom: 8px; }
+  .schedule-time {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 0.02em;
+    line-height: 1; margin-bottom: 8px;
+  }
+  .schedule-card.closed .schedule-time { color: var(--muted); }
+  .schedule-note { font-size: 0.8rem; color: var(--muted); }
+
+  /* ─── CONTACTS ─── */
+  #contacts { background: var(--surface); }
+  .contacts-layout {
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start;
+  }
+  @media(max-width: 900px) { .contacts-layout { grid-template-columns: 1fr; } }
+  .contact-items { display: flex; flex-direction: column; gap: 28px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 16px; }
+  .contact-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.3);
+    border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .contact-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .contact-val { font-size: 1rem; font-weight: 500; }
+  .contact-val a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+  .contact-val a:hover { color: var(--orange); }
+  .map-wrap {
+    border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--border); height: 340px;
+  }
+  .map-wrap iframe { width: 100%; height: 100%; border: none; filter: grayscale(0.8) invert(0.9) hue-rotate(180deg); }
+
+  /* ─── FORM ─── */
+  #form-section { background: var(--black); }
+  .form-wrap {
+    max-width: 700px; margin: 0 auto;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 56px 48px;
+    position: relative; overflow: hidden;
+  }
+  .form-wrap::before {
+    content: ''; position: absolute;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,0,0.07) 0%, transparent 70%);
+    top: -100px; right: -100px; pointer-events: none;
+  }
+  @media(max-width:600px){ .form-wrap { padding: 36px 24px; } }
+  .form-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  @media(max-width:600px){ .form-grid { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea {
+    background: var(--black);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text);
+    padding: 14px 16px;
+    border-radius: 3px; font-family: 'Inter', sans-serif; font-size: 0.95rem;
+    outline: none; transition: border-color 0.25s, box-shadow 0.25s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255,107,0,0.12);
+  }
+  select option { background: var(--black); }
+  .form-submit {
+    width: 100%; padding: 18px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.12em;
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    border: none; color: #fff; cursor: pointer;
+    border-radius: 3px; transition: box-shadow 0.3s, transform 0.2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { box-shadow: 0 8px 40px rgba(255,107,0,0.45); transform: translateY(-2px); }
+  .form-success {
+    display: none; text-align: center; padding: 40px;
+  }
+  .form-success .check { font-size: 3rem; margin-bottom: 16px; }
+  .form-success h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; margin-bottom: 10px; color: var(--gold-light); }
+  .form-success p { color: var(--muted); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 48px 5vw 32px;
+  }
+  .footer-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px; flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .footer-logo img { width: 48px; height: 48px; border-radius: 50%; }
+  .footer-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.06em; color: var(--text); }
+  .footer-logo-text span { color: var(--orange); }
+  .footer-socials { display: flex; gap: 14px; }
+  .footer-social {
+    width: 44px; height: 44px;
+    background: var(--black); border: 1px solid var(--border);
+    border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none; font-size: 1.1rem;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .footer-social:hover { border-color: var(--orange); color: var(--orange); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width: 768px) {
+    section { padding: 70px 20px; }
+    .hero-stats { gap: 28px; }
+    .form-wrap { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="/mnt/user-data/uploads/1781683035365_image.png" alt="Perfect Fitness логотип" id="navLogoImg">
+    <span class="nav-logo-text">PERFECT <span>FITNESS</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">О клубе</a></li>
+    <li><a href="#directions">Направления</a></li>
+    <li><a href="#prices">Цены</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <a href="#form-section" class="nav-cta">Записаться</a>
+  <button class="burger" onclick="toggleMenu()" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <!-- Logo watermark -->
+  <svg class="hero-logo-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="90" stroke="#C9922A" stroke-width="3"/>
+    <circle cx="100" cy="100" r="75" stroke="#FF6B00" stroke-width="1.5" stroke-dasharray="8 4"/>
+    <circle cx="100" cy="100" r="60" stroke="#C9922A" stroke-width="2"/>
+    <ellipse cx="100" cy="115" rx="22" ry="32" fill="#C9922A" opacity="0.6"/>
+    <ellipse cx="100" cy="75" rx="12" ry="14" fill="#C9922A" opacity="0.5"/>
+    <path d="M78 110 Q60 90 50 75" stroke="#C9922A" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+    <path d="M122 110 Q140 85 155 65" stroke="#C9922A" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+    <path d="M85 140 Q75 160 70 175" stroke="#C9922A" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+    <path d="M115 140 Q125 162 130 178" stroke="#C9922A" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Бишкек, Кыргызстан</div>
+    <h1>СТАНЬ СИЛЬНЕЕ<br><span class="accent">ВМЕСТЕ С НАМИ</span></h1>
+    <p class="hero-sub">Современный фитнес-клуб в Бишкеке с профессиональным оборудованием, групповыми программами и боевыми искусствами. Для любого уровня подготовки.</p>
+    <div class="hero-btns">
+      <a href="#form-section" class="btn-primary">Записаться на тренировку</a>
+      <a href="#prices" class="btn-outline">Узнать стоимость</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">9+</div><div class="label">Направлений</div></div>
+      <div class="hero-stat"><div class="num">500+</div><div class="label">Участников</div></div>
+      <div class="hero-stat"><div class="num">5★</div><div class="label">Рейтинг</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-label">Perfect Fitness</div>
+  <h2>ПОЧЕМУ ВЫБИРАЮТ <span class="g">НАС</span></h2>
+  <div class="divider"></div>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <span class="why-icon">🏋️</span>
+      <h3>Современные тренажёры</h3>
+      <p>Профессиональное оборудование мирового класса для силовых и кардио тренировок.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-icon">🔥</span>
+      <h3>Кроссфит зона</h3>
+      <p>Выделенная зона для функциональных интенсивных тренировок с полным оснащением.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-icon">👨‍🏫</span>
+      <h3>Опытные тренеры</h3>
+      <p>Команда сертифицированных специалистов, которые помогут достичь ваших целей.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-icon">🥋</span>
+      <h3>Карате и Тхэквондо</h3>
+      <p>Занятия боевыми искусствами для детей и взрослых. Дисциплина, сила, техника.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-icon">💪</span>
+      <h3>Индивидуальный подход</h3>
+      <p>Персональные программы под ваши цели, уровень и физические особенности.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-icon">📈</span>
+      <h3>Реальные результаты</h3>
+      <p>Сотни клиентов уже изменили своё тело и жизнь — и вы сможете.</p>
+      <div class="bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section id="directions">
+  <div class="section-label">Чем занимаемся</div>
+  <h2>НАШИ <span class="g">НАПРАВЛЕНИЯ</span></h2>
+  <div class="divider"></div>
+  <div class="dir-grid">
+    <div class="dir-card fade-up">
+      <div class="dir-card-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=70')"></div>
+      <div class="dir-card-content">
+        <span class="dir-icon">🏋️</span>
+        <h3>Тренажёрный зал</h3>
+        <p>Силовые и кардио тренировки на профессиональном оборудовании.</p>
+      </div>
+    </div>
+    <div class="dir-card fade-up">
+      <div class="dir-card-img" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=70')"></div>
+      <div class="dir-card-content">
+        <span class="dir-icon">🔥</span>
+        <h3>Кроссфит</h3>
+        <p>Функциональные интенсивные тренировки. Максимальный результат.</p>
+      </div>
+      <div class="dir-card-tag">Хит</div>
+    </div>
+    <div class="dir-card fade-up">
+      <div class="dir-card-img" style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=70')"></div>
+      <div class="dir-card-content">
+        <span class="dir-icon">👥</span>
+        <h3>Групповые занятия</h3>
+        <p>Тренировки в команде под руководством тренера. Энергия и мотивация.</p>
+      </div>
+    </div>
+    <div class="dir-card fade-up">
+      <div class="dir-card-img" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=70')"></div>
+      <div class="dir-card-content">
+        <span class="dir-icon">⚖️</span>
+        <h3>Снижение веса</h3>
+        <p>Персональные программы похудения с гарантированным результатом.</p>
+      </div>
+    </div>
+    <div class="dir-card fade-up">
+      <div class="dir-card-img" style="background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=70')"></div>
+      <div class="dir-card-content">
+        <span class="dir-icon">✨</span>
+        <h3>Коррекция фигуры</h3>
+        <p>Работа над формой тела и тонусом мышц. Красивый силуэт.</p>
+      </div>
+    </div>
+    <div class="dir-card fade-up">
+      <div class="dir-card-img" style="background-image:url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=70')"></div>
+      <div class="dir-card-content">
+        <span class="dir-icon">💪</span>
+        <h3>Бодибилдинг</h3>
+        <p>Набор мышечной массы и подготовка спортсменов к соревнованиям.</p>
+      </div>
+    </div>
+    <div class="dir-card fade-up">
+      <div class="dir-card-img" style="background-image:url('https://images.unsplash.com/photo-1555597673-b21d5c935865?w=600&q=70')"></div>
+      <div class="dir-card-content">
+        <span class="dir-icon">🥋</span>
+        <h3>Карате</h3>
+        <p>Занятия для детей и взрослых. Уважение, дисциплина, мастерство.</p>
+      </div>
+    </div>
+    <div class="dir-card fade-up">
+      <div class="dir-card-img" style="background-image:url('https://images.unsplash.com/photo-1599058917765-a780eda07a3e?w=600&q=70')"></div>
+      <div class="dir-card-content">
+        <span class="dir-icon">🦵</span>
+        <h3>Тхэквондо</h3>
+        <p>Развитие силы, дисциплины и техники. От начинающих до мастеров.</p>
+      </div>
+    </div>
+    <div class="dir-card fade-up">
+      <div class="dir-card-img" style="background-image:url('https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=70')"></div>
+      <div class="dir-card-content">
+        <span class="dir-icon">🎯</span>
+        <h3>Персональные тренировки</h3>
+        <p>Один на один с тренером. Максимальная эффективность каждой сессии.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices">
+  <div class="section-label">Абонементы</div>
+  <h2>ТАРИФЫ И <span class="g">ЦЕНЫ</span></h2>
+  <div class="divider"></div>
+
+  <div class="prices-tabs">
+    <button class="tab-btn active" onclick="showTab('day')">Дневной</button>
+    <button class="tab-btn" onclick="showTab('evening')">Вечерний</button>
+    <button class="tab-btn" onclick="showTab('unlimited')">Unlimited</button>
+  </div>
+
+  <div class="price-panel active" id="tab-day">
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:24px;">⏰ Время посещения: 07:00 – 17:00</p>
+    <div class="price-grid">
+      <div class="price-card fade-up">
+        <div class="price-duration">1 месяц</div>
+        <div class="price-sessions">12 тренировок</div>
+        <div class="price-amount">1 900</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card featured fade-up">
+        <div class="price-duration">2 месяца</div>
+        <div class="price-sessions">24 тренировки</div>
+        <div class="price-amount">2 900</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-duration">3 месяца</div>
+        <div class="price-sessions">36 тренировок</div>
+        <div class="price-amount">3 900</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-duration">6 месяцев</div>
+        <div class="price-sessions">Без лимита</div>
+        <div class="price-amount">7 100</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-duration">12 месяцев</div>
+        <div class="price-sessions">Без лимита</div>
+        <div class="price-amount">13 000</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="price-panel" id="tab-evening">
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:24px;">⏰ Время посещения: 07:00 – 22:00</p>
+    <div class="price-grid">
+      <div class="price-card fade-up">
+        <div class="price-duration">1 месяц</div>
+        <div class="price-sessions">12 тренировок</div>
+        <div class="price-amount">2 300</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card featured fade-up">
+        <div class="price-duration">2 месяца</div>
+        <div class="price-sessions">24 тренировки</div>
+        <div class="price-amount">3 600</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-duration">3 месяца</div>
+        <div class="price-sessions">36 тренировок</div>
+        <div class="price-amount">4 900</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-duration">6 месяцев</div>
+        <div class="price-sessions">Без лимита</div>
+        <div class="price-amount">9 100</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-duration">12 месяцев</div>
+        <div class="price-sessions">Без лимита</div>
+        <div class="price-amount">14 900</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="price-panel" id="tab-unlimited">
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:24px;">⚡ Безлимитный доступ без ограничений по времени и количеству тренировок</p>
+    <div class="price-grid">
+      <div class="price-card fade-up">
+        <div class="price-duration">1 месяц</div>
+        <div class="price-sessions">Без лимита</div>
+        <div class="price-amount">3 200</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card featured fade-up">
+        <div class="price-duration">2 месяца</div>
+        <div class="price-sessions">Без лимита</div>
+        <div class="price-amount">5 400</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-duration">3 месяца</div>
+        <div class="price-sessions">Без лимита</div>
+        <div class="price-amount">8 000</div>
+        <div class="price-currency">сом</div>
+        <a href="#form-section" class="btn-primary">Выбрать</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="singles-grid" style="margin-top:48px;">
+    <div class="single-card fade-up">
+      <div class="title">Разовая тренировка</div>
+      <div class="price">250 <span>сом</span></div>
+    </div>
+    <div class="single-card fade-up">
+      <div class="title">Разовая персональная</div>
+      <div class="price">600 <span>сом</span></div>
+    </div>
+    <div class="single-card fade-up">
+      <div class="title">Персональная 1 мес + абонемент</div>
+      <div class="price">7 000 <span>сом</span></div>
+    </div>
+  </div>
+
+  <div class="student-card fade-up">
+    <div class="student-badge">🎓 −30%</div>
+    <div class="student-text">
+      <h3>Студенческий тариф</h3>
+      <p>Специальная скидка 30% для студентов на все абонементы. Предъяви студенческий билет — и начни тренироваться выгоднее.</p>
+    </div>
+    <a href="#form-section" class="btn-primary" style="margin-left:auto;">Получить скидку</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-label">Наш клуб</div>
+  <h2>ГАЛЕРЕЯ</h2>
+  <div class="divider"></div>
+  <div class="gallery-grid">
+    <div class="g-item" onclick="openLightbox('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=85')">
+      <img class="g-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=75" alt="Тренажёрный зал">
+      <div class="g-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=85')">
+      <img class="g-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=75" alt="Кроссфит">
+      <div class="g-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1200&q=85')">
+      <img class="g-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=75" alt="Групповые занятия">
+      <div class="g-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('https://images.unsplash.com/photo-1555597673-b21d5c935865?w=1200&q=85')">
+      <img class="g-img" src="https://images.unsplash.com/photo-1555597673-b21d5c935865?w=400&q=75" alt="Карате">
+      <div class="g-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=1200&q=85')">
+      <img class="g-img" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=75" alt="Бодибилдинг">
+      <div class="g-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1200&q=85')">
+      <img class="g-img" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800&q=75" alt="Персональные тренировки">
+      <div class="g-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-label">Отзывы</div>
+  <h2>ЧТО ГОВОРЯТ <span class="g">КЛИЕНТЫ</span></h2>
+  <div class="divider"></div>
+  <div class="rating-big">
+    <div class="rating-num">5.0</div>
+    <div>
+      <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+      <div class="rating-label">Средняя оценка клуба</div>
+    </div>
+  </div>
+  <div class="reviews-carousel">
+    <div class="reviews-track" id="reviewsTrack">
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Занимаюсь в Perfect Fitness уже больше года. Отличный зал, современное оборудование, тренеры всегда готовы помочь. За это время сбросила 12 кг и чувствую себя невероятно!</p>
+        <div class="review-author">
+          <div class="review-avatar">А</div>
+          <div><div class="review-name">Айгуль М.</div><div class="review-meta">Клиент 1 год</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Записался на кроссфит, думал не осилю — теперь хожу три раза в неделю. Тренер Азиз — профессионал. Атмосфера в зале заряжает. Рекомендую всем!</p>
+        <div class="review-author">
+          <div class="review-avatar">Б</div>
+          <div><div class="review-name">Бакыт К.</div><div class="review-meta">Кроссфит</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Отдал ребёнка на карате — полгода прошло, изменился кардинально. Дисциплина, уважение, уверенность. Тренеры великолепные. Спасибо Perfect Fitness!</p>
+        <div class="review-author">
+          <div class="review-avatar">М</div>
+          <div><div class="review-name">Марат Д.</div><div class="review-meta">Родитель ученика</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Лучший фитнес-клуб Бишкека без преувеличения. Чистый зал, адекватные цены, гибкое расписание. Персональный тренер составил программу прямо под мои цели.</p>
+        <div class="review-author">
+          <div class="review-avatar">Ж</div>
+          <div><div class="review-name">Жазгуль Э.</div><div class="review-meta">Персональные тренировки</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Беру студенческий абонемент — цена отличная! За три месяца уже вижу результат. Коллектив дружный, тренеры мотивируют. Советую всем студентам!</p>
+        <div class="review-author">
+          <div class="review-avatar">Н</div>
+          <div><div class="review-name">Нурия Т.</div><div class="review-meta">Студенческий тариф</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-controls">
+    <button class="carousel-btn" onclick="slideReviews(-1)">←</button>
+    <button class="carousel-btn" onclick="slideReviews(1)">→</button>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="section-label">Режим работы</div>
+  <h2>РАСПИСАНИЕ</h2>
+  <div class="divider"></div>
+  <div class="schedule-grid">
+    <div class="schedule-card fade-up">
+      <div class="schedule-days">Пн / Ср / Пт</div>
+      <div class="schedule-time">07:00 – 22:00</div>
+      <div class="schedule-note">Полный рабочий день</div>
+    </div>
+    <div class="schedule-card fade-up">
+      <div class="schedule-days">Вт / Чт / Сб</div>
+      <div class="schedule-time">09:00 – 22:00</div>
+      <div class="schedule-note">Открыто с 9 утра</div>
+    </div>
+    <div class="schedule-card closed fade-up">
+      <div class="schedule-days">Воскресенье</div>
+      <div class="schedule-time" style="color:var(--muted)">Выходной</div>
+      <div class="schedule-note">Отдых — тоже часть тренировки</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="section-label">Найти нас</div>
+  <h2>КОНТАКТЫ</h2>
+  <div class="divider"></div>
+  <div class="contacts-layout">
+    <div class="contact-items">
+      <div class="contact-item fade-up">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Адрес</div>
+          <div class="contact-val">Шевченко 1, Бишкек, Кыргызстан</div>
+        </div>
+      </div>
+      <div class="contact-item fade-up">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Телефон</div>
+          <div class="contact-val"><a href="tel:+996551551897">+996 551 551 897</a></div>
+        </div>
+      </div>
+      <div class="contact-item fade-up">
+        <div class="contact-icon">📸</div>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <div class="contact-val"><a href="https://www.instagram.com/perfect_fitness_new/" target="_blank" rel="noopener">@perfect_fitness_new</a></div>
+        </div>
+      </div>
+      <div class="contact-item fade-up">
+        <div class="contact-icon">⏰</div>
+        <div>
+          <div class="contact-label">Режим работы</div>
+          <div class="contact-val">Пн–Сб: 07:00–22:00<br><span style="color:var(--muted);font-size:0.88rem;">Вс — выходной</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap fade-up">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2923.0!2d74.5867!3d42.8746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x389ec87d4bc19977%3A0x7c3f2f3c1a77e9e7!2z0KHQtdCy0LXQvdC60L4gMSwg0JHQuNGI0LrQtdC6!5e0!3m2!1sru!2skg!4v1700000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="form-section">
+  <div class="section-label">Начать прямо сейчас</div>
+  <h2 style="text-align:center">ЗАПИСАТЬСЯ НА <span class="g">ТРЕНИРОВКУ</span></h2>
+  <div class="divider" style="margin:20px auto 0;"></div>
+  <p class="section-sub" style="text-align:center;margin:16px auto 48px;">Оставь заявку — и мы свяжемся с тобой в течение 15 минут, чтобы подобрать удобное время</p>
+  <div class="form-wrap fade-up">
+    <div id="formContent">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fname">Ваше имя</label>
+          <input type="text" id="fname" placeholder="Алибек" required>
+        </div>
+        <div class="form-group">
+          <label for="fphone">Телефон</label>
+          <input type="tel" id="fphone" placeholder="+996 500 000 000" required>
+        </div>
+        <div class="form-group full">
+          <label for="fdir">Направление</label>
+          <select id="fdir">
+            <option value="">Выберите направление...</option>
+            <option>Тренажёрный зал</option>
+            <option>Кроссфит</option>
+            <option>Групповые занятия</option>
+            <option>Снижение веса</option>
+            <option>Коррекция фигуры</option>
+            <option>Бодибилдинг</option>
+            <option>Карате</option>
+            <option>Тхэквондо</option>
+            <option>Персональные тренировки</option>
+          </select>
+        </div>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Записаться сейчас →</button>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <div class="check">✅</div>
+      <h3>Спасибо!</h3>
+      <p>Мы свяжемся с вами в ближайшее время.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <a class="footer-logo" href="#">
+      <img src="/mnt/user-data/uploads/1781683035365_image.png" alt="Perfect Fitness" id="footerLogoImg">
+      <span class="footer-logo-text">PERFECT <span>FITNESS</span></span>
+    </a>
+    <div class="footer-socials">
+      <a class="footer-social" href="https://www.instagram.com/perfect_fitness_new/" target="_blank" rel="noopener" title="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a class="footer-social" href="tel:+996551551897" title="Позвонить">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.64a16 16 0 0 0 6 6l.9-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Perfect Fitness. Все права защищены.</p>
+    <p>📍 Шевченко 1, Бишкек, Кыргызстан</p>
+  </div>
+</footer>
+
+<script>
+  // Logo fallback to SVG if file not accessible in browser
+  ['navLogoImg','footerLogoImg'].forEach(id => {
+    const img = document.getElementById(id);
+    if(img) img.onerror = function(){
+      this.style.display='none';
+    };
+  });
+
+  // Tab switching
+  function showTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.price-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+
+  // Carousel
+  let reviewIdx = 0;
+  function slideReviews(dir) {
+    const track = document.getElementById('reviewsTrack');
+    const cards = track.querySelectorAll('.review-card');
+    const visible = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 1 : 2;
+    const max = cards.length - visible;
+    reviewIdx = Math.max(0, Math.min(max, reviewIdx + dir));
+    const w = cards[0].offsetWidth + 20;
+    track.style.transform = `translateX(-${reviewIdx * w}px)`;
+  }
+
+  // Lightbox
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+  // Form
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if(!name || !phone) { alert('Пожалуйста, заполните имя и телефон'); return; }
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Mobile menu
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('nav .nav-cta');
+    if(!links) return;
+    if(links.style.display === 'flex') {
+      links.style.display = ''; cta && (cta.style.display = '');
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:#080808;padding:24px 20px;gap:20px;border-bottom:1px solid rgba(201,146,42,0.2);z-index:99';
+      cta && (cta.style.display = 'none');
+    }
+  }
+</script>
+</body>
+</html>
